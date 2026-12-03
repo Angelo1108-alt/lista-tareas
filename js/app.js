@@ -8,6 +8,7 @@ const completadas = document.querySelector("#completadas");
 const pendientes = document.querySelector("#pendientes");
 const progreso = document.querySelector("#progreso");
 const porcentaje = document.querySelector("#porcentaje");
+const mensajeVacio = document.querySelector("#mensaje-vacio");
 
 function actualizarProgreso() {
 
@@ -29,9 +30,11 @@ function actualizarProgreso() {
 
     progreso.style.width = resultado + "%";
     porcentaje.textContent = resultado + " % completado";
+
+    mensajeVacio.hidden = cantidadTotal > 0;
 }
 
-agregar.addEventListener("click", function () {
+function agregarTarea() {
 
     const texto = tarea.value.trim();
 
@@ -61,6 +64,15 @@ agregar.addEventListener("click", function () {
     tarea.value = "";
 
     actualizarProgreso();
+}
+
+agregar.addEventListener("click", agregarTarea);
+
+tarea.addEventListener("keydown", function (evento) {
+
+    if (evento.key === "Enter") {
+        agregarTarea();
+    }
 });
 
 lista.addEventListener("click", function (evento) {
@@ -69,9 +81,13 @@ lista.addEventListener("click", function (evento) {
 
         const li = evento.target.parentElement;
 
-        li.classList.add("completada");
+        li.classList.toggle("completada");
 
-        evento.target.disabled = true;
+        if (li.classList.contains("completada")) {
+            evento.target.textContent = "Desmarcar";
+        } else {
+            evento.target.textContent = "Completar";
+        }
 
         actualizarProgreso();
     }
@@ -85,3 +101,5 @@ lista.addEventListener("click", function (evento) {
         actualizarProgreso();
     }
 });
+
+actualizarProgreso();
