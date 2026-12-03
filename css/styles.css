@@ -1,0 +1,166 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #eef2f7;
+    color: #263247;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #00000015;
+}
+
+h1 {
+    text-align: center;
+    color: #243b64;
+    margin-top: 0;
+}
+
+.contadores {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.contadores span {
+    font-weight: bold;
+}
+
+.barra-progreso {
+    width: 100%;
+    height: 18px;
+    background-color: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progreso {
+    width: 0%;
+    height: 100%;
+    background-color: #22a06b;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+#porcentaje {
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#tarea {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#tarea:focus {
+    outline: 2px solid #93b4ff;
+}
+
+button {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#agregar {
+    background-color: #2563eb;
+}
+
+#agregar:hover {
+    background-color: #1d4ed8;
+}
+
+#error {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+#lista-tareas {
+    list-style: none;
+    padding: 0;
+}
+
+#lista-tareas li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: #f1f5f9;
+    border-radius: 8px;
+}
+
+#lista-tareas li span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.completar {
+    background-color: #16a34a;
+}
+
+.eliminar {
+    background-color: #dc2626;
+}
+
+#lista-tareas li.completada {
+    background-color: #dcfce7;
+}
+
+.completada span {
+    text-decoration: line-through;
+    color: #64748b;
+}
+
+button:disabled {
+    background-color: #94a3b8;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .contenedor {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    .formulario {
+        flex-direction: column;
+    }
+
+    #lista-tareas li {
+        flex-wrap: wrap;
+    }
+
+    #lista-tareas li span {
+        flex-basis: 100%;
+    }
+}
