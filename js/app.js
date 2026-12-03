@@ -32,3 +32,22 @@ agregar.addEventListener("click", function () {
 
     tarea.value = "";
 });
+
+lista.addEventListener("click", function (evento) {
+
+    if (evento.target.classList.contains("completar")) {
+
+        const li = evento.target.parentElement;
+
+        li.classList.add("completada");
+
+        evento.target.disabled = true;
+    }
+
+    if (evento.target.classList.contains("eliminar")) {
+
+        const li = evento.target.parentElement;
+
+        li.remove();
+    }
+});
