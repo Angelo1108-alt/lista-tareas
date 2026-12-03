@@ -3,6 +3,34 @@ const agregar = document.querySelector("#agregar");
 const lista = document.querySelector("#lista-tareas");
 const error = document.querySelector("#error");
 
+const total = document.querySelector("#total");
+const completadas = document.querySelector("#completadas");
+const pendientes = document.querySelector("#pendientes");
+const progreso = document.querySelector("#progreso");
+const porcentaje = document.querySelector("#porcentaje");
+
+function actualizarProgreso() {
+
+    const cantidadTotal = lista.children.length;
+
+    const cantidadCompletadas = lista.querySelectorAll(".completada").length;
+
+    const cantidadPendientes = cantidadTotal - cantidadCompletadas;
+
+    total.textContent = cantidadTotal;
+    completadas.textContent = cantidadCompletadas;
+    pendientes.textContent = cantidadPendientes;
+
+    let resultado = 0;
+
+    if (cantidadTotal > 0) {
+        resultado = Math.round((cantidadCompletadas / cantidadTotal) * 100);
+    }
+
+    progreso.style.width = resultado + "%";
+    porcentaje.textContent = resultado + " % completado";
+}
+
 agregar.addEventListener("click", function () {
 
     const texto = tarea.value.trim();
@@ -31,6 +59,8 @@ agregar.addEventListener("click", function () {
     lista.append(li);
 
     tarea.value = "";
+
+    actualizarProgreso();
 });
 
 lista.addEventListener("click", function (evento) {
@@ -42,6 +72,8 @@ lista.addEventListener("click", function (evento) {
         li.classList.add("completada");
 
         evento.target.disabled = true;
+
+        actualizarProgreso();
     }
 
     if (evento.target.classList.contains("eliminar")) {
@@ -49,5 +81,7 @@ lista.addEventListener("click", function (evento) {
         const li = evento.target.parentElement;
 
         li.remove();
+
+        actualizarProgreso();
     }
 });
